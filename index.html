@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Matériel Éducatif - Connexion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(99,102,241,0.12);
+            --shadow-lg: 0 20px 40px rgba(99,102,241,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Écran de connexion */
+        #loginScreen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: var(--bg-card);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid var(--border);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            margin: 0 auto 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .login-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+
+        .login-form {
+            margin-top: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95em;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-top: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-size: 0.9em;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .password-hint {
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 24px;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .password-hint strong {
+            color: var(--primary);
+        }
+
+        /* Application principale (cachée au départ) */
+        #appContent {
+            display: none;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-card);
+            border-right: 2px solid var(--border);
+            padding: 24px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+        }
+
+        .nav-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        }
+
+        .nav-item-icon {
+            font-size: 1.3em;
+            width: 24px;
+        }
+
+        .logout-btn {
+            margin-top: 24px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--danger);
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 48px;
+            border-radius: 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .material-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .material-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .material-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .material-category {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .material-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .tag-disponible {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .tag-emprunte {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .tag-maintenance {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .tag-retard {
+            background: #fee2e2;
+            color: #991b1b;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .close-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .signature-pad {
+            border: 3px solid var(--primary);
+            border-radius: 12px;
+            cursor: crosshair;
+            background: white;
+            touch-action: none;
+        }
+
+        .signature-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .reservation-item {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .reservation-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .reservation-item.late {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .reservation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .reservation-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .reservation-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-main);
+            border-radius: 8px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            color: #92400e;
+        }
+
+        .signature-preview {
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--bg-main);
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+
+        .signature-preview img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+
+        .signature-info {
+            background: var(--primary-light);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .signature-info strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .app-container {
+                flex-direction: column;
+            }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .login-container {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Écran de connexion -->
+    <div id="loginScreen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">🔐</div>
+                <h1 class="login-title">Connexion sécurisée</h1>
+                <p class="login-subtitle">Accès à la gestion de matériel éducatif</p>
+            </div>
+            <form class="login-form" onsubmit="checkPassword(event)">
+                <div class="form-group">
+                    <label class="form-label">Code d'accès</label>
+                    <input type="password" id="passwordInput" class="form-input" placeholder="Entrez le code d'accès" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-login">🔓 Se connecter</button>
+                <div id="errorMessage" class="error-message">
+                    ❌ Code d'accès incorrect. Veuillez réessayer.
+                </div>
+                <div class="password-hint">
+                    💡 <strong>Pour changer le code :</strong> Modifiez la variable <code>CORRECT_PASSWORD</code> dans le code source (ligne ~1040)
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application principale (cachée jusqu'à connexion) -->
+    <div id="appContent">
+        <div class="app-container">
+            <aside class="sidebar">
+                <div class="logo">
+                    <div class="logo-icon">📚</div>
+                    <span>EduMat</span>
+                </div>
+                <nav>
+                    <div class="nav-item active" onclick="showSection('dashboard')">
+                        <span class="nav-item-icon">🏠</span>
+                        <span>Tableau de bord</span>
+                    </div>
+                    <div class="nav-item" onclick="showSection('materials')">
+                        <span class="nav-item-icon">📦</span>
+                        <span>Matériel</span>
+                    </div>
+                    <div class="nav-item" onclick="showSection('reservations')">
+                        <span class="nav-item-icon">📋</span>
+                        <span>Emprunts actifs</span>
+                    </div>
+                    <div class="nav-item" onclick="showSection('history')">
+                        <span class="nav-item-icon">🕐</span>
+                        <span>Historique</span>
+                    </div>
+                </nav>
+                <div class="logout-btn" onclick="logout()">
+                    🚪 Se déconnecter
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Dashboard -->
+                <section id="dashboard" class="section active">
+                    <div class="header">
+                        <h1>Tableau de bord</h1>
+                        <p>Vue d'ensemble de votre matériel éducatif</p>
+                    </div>
+
+                    <div id="alerts"></div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total matériel</div>
+                            <div class="stat-value" id="totalMaterials">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Disponible</div>
+                            <div class="stat-value" id="availableMaterials" style="color: var(--secondary);">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Emprunté</div>
+                            <div class="stat-value" id="borrowedMaterials" style="color: var(--warning);">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">En retard</div>
+                            <div class="stat-value" id="lateMaterials" style="color: var(--danger);">0</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📤 Emprunts en cours</h2>
+                        </div>
+                        <div id="dashboardBorrowedList"></div>
+                    </div>
+                </section>
+
+                <!-- Materials -->
+                <section id="materials" class="section">
+                    <div class="header">
+                        <h1>Gestion du matériel</h1>
+                        <p>Ajoutez et gérez votre inventaire</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">➕ Ajouter du matériel</h2>
+                        </div>
+                        <form id="materialForm" onsubmit="addMaterial(event)">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                                <div class="form-group">
+                                    <label class="form-label">Nom du matériel</label>
+                                    <input type="text" class="form-input" id="materialName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Catégorie</label>
+                                    <select class="form-select" id="materialCategory" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Informatique">💻 Informatique</option>
+                                        <option value="Audio/Vidéo">🎥 Audio/Vidéo</option>
+                                        <option value="Sport">⚽ Sport</option>
+                                        <option value="Science">🔬 Science</option>
+                                        <option value="Art">🎨 Art</option>
+                                        <option value="Musique">🎵 Musique</option>
+                                        <option value="Autre">📦 Autre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Site</label>
+                                    <select class="form-select" id="materialSite" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Site A">🏢 Site A</option>
+                                        <option value="Site B">🏫 Site B</option>
+                                        <option value="Site C">🏛️ Site C</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 16px;">
+                                ➕ Ajouter le matériel
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📦 Inventaire</h2>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" placeholder="Rechercher du matériel..." onkeyup="renderMaterials(this.value)">
+                        </div>
+                        <div class="material-grid" id="materialsList"></div>
+                    </div>
+                </section>
+
+                <!-- Active Reservations -->
+                <section id="reservations" class="section">
+                    <div class="header">
+                        <h1>Emprunts actifs</h1>
+                        <p>Gérez les emprunts en cours</p>
+                    </div>
+
+                    <div class="card">
+                        <div id="activeReservationsList"></div>
+                    </div>
+                </section>
+
+                <!-- History -->
+                <section id="history" class="section">
+                    <div class="header">
+                        <h1>Historique des emprunts</h1>
+                        <p>Consultez l'historique complet</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="search-box">
+                            <input type="text" placeholder="Rechercher dans l'historique..." onkeyup="renderHistory(this.value)">
+                        </div>
+                        <div id="historyList"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal pour emprunter -->
+    <div id="borrowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📤 Emprunter du matériel</h2>
+                <button class="close-btn" onclick="closeBorrowModal()">×</button>
+            </div>
+            <form id="borrowForm" onsubmit="saveBorrow(event)">
+                <input type="hidden" id="borrowMaterialId">
+                <div class="form-group">
+                    <label class="form-label">Nom de l'emprunteur</label>
+                    <input type="text" class="form-input" id="borrowerName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact (optionnel)</label>
+                    <input type="text" class="form-input" id="borrowerContact" placeholder="Email ou téléphone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date de retour prévue</label>
+                    <input type="date" class="form-input" id="returnDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes (optionnel)</label>
+                    <input type="text" class="form-input" id="borrowNotes" placeholder="Informations supplémentaires">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Signature de l'emprunteur</label>
+                    <canvas id="borrowSignaturePad" class="signature-pad" width="500" height="200"></canvas>
+                    <div class="signature-controls">
+                        <button type="button" class="btn btn-secondary btn-small" onclick="clearBorrowSignature()">🗑️ Effacer</button>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">✅ Valider l'emprunt</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeBorrowModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal pour retour avec signature -->
+    <div id="returnModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🔙 Retour du matériel</h2>
+                <button class="close-btn" onclick="closeReturnModal()">×</button>
+            </div>
+            <div id="returnModalContent">
+                <div class="signature-info">
+                    <p><strong>Matériel:</strong> <span id="returnMaterialName"></span></p>
+                    <p><strong>Emprunté par:</strong> <span id="returnBorrowerName"></span></p>
+                    <p><strong>Date d'emprunt:</strong> <span id="returnBorrowDate"></span></p>
+                </div>
+                <form id="returnForm" onsubmit="saveReturn(event)">
+                    <input type="hidden" id="returnReservationId">
+                    <div class="form-group">
+                        <label class="form-label">Signature de retour (obligatoire)</label>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-bottom: 12px;">
+                            La personne qui retourne le matériel doit signer ci-dessous pour confirmer le retour en bon état.
+                        </p>
+                        <canvas id="returnSignaturePad" class="signature-pad" width="500" height="200"></canvas>
+                        <div class="signature-controls">
+                            <button type="button" class="btn btn-secondary btn-small" onclick="clearReturnSignature()">🗑️ Effacer</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">État du matériel (optionnel)</label>
+                        <select class="form-select" id="returnCondition">
+                            <option value="Bon état">✅ Bon état</option>
+                            <option value="Légères usures">⚠️ Légères usures</option>
+                            <option value="Endommagé">❌ Endommagé</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Commentaires (optionnel)</label>
+                        <input type="text" class="form-input" id="returnComments" placeholder="Remarques sur le retour">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn btn-success" style="flex: 1;">✅ Confirmer le retour</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeReturnModal()">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour voir les signatures -->
+    <div id="signatureModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">✍️ Signatures</h2>
+                <button class="close-btn" onclick="closeSignatureModal()">×</button>
+            </div>
+            <div id="signatureModalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ CONFIGURATION DU MOT DE PASSE - CHANGEZ ICI ⚠️
+        const CORRECT_PASSWORD = "Adefi-2026";  // 👈 MODIFIEZ CETTE LIGNE POUR CHANGER LE CODE
+
+        let materials = JSON.parse(localStorage.getItem('materials')) || [];
+        let reservations = JSON.parse(localStorage.getItem('reservations')) || [];
+        let nextMaterialId = parseInt(localStorage.getItem('nextMaterialId')) || 1;
+        let nextReservationId = parseInt(localStorage.getItem('nextReservationId')) || 1;
+
+        let borrowCanvas, borrowCtx, borrowDrawing = false;
+        let returnCanvas, returnCtx, returnDrawing = false;
+
+        // Vérifier si l'utilisateur est déjà connecté
+        if (sessionStorage.getItem('isLoggedIn') === 'true') {
+            showApp();
+        }
+
+        function checkPassword(event) {
+            event.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            if (password === CORRECT_PASSWORD) {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                showApp();
+            } else {
+                errorMessage.classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function showApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appContent').style.display = 'block';
+            renderDashboard();
+            renderMaterials();
+            updateStats();
+            checkAlerts();
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                sessionStorage.removeItem('isLoggedIn');
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('appContent').style.display = 'none';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function initBorrowSignaturePad() {
+            borrowCanvas = document.getElementById('borrowSignaturePad');
+            borrowCtx = borrowCanvas.getContext('2d');
+            borrowCtx.lineWidth = 2;
+            borrowCtx.lineCap = 'round';
+            borrowCtx.strokeStyle = '#0f172a';
+
+            borrowCanvas.addEventListener('mousedown', startBorrowDrawing);
+            borrowCanvas.addEventListener('mousemove', drawBorrow);
+            borrowCanvas.addEventListener('mouseup', stopBorrowDrawing);
+            borrowCanvas.addEventListener('mouseout', stopBorrowDrawing);
+
+            borrowCanvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                borrowCanvas.dispatchEvent(mouseEvent);
+            });
+
+            borrowCanvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                borrowCanvas.dispatchEvent(mouseEvent);
+            });
+
+            borrowCanvas.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup', {});
+                borrowCanvas.dispatchEvent(mouseEvent);
+            });
+        }
+
+        function initReturnSignaturePad() {
+            returnCanvas = document.getElementById('returnSignaturePad');
+            returnCtx = returnCanvas.getContext('2d');
+            returnCtx.lineWidth = 2;
+            returnCtx.lineCap = 'round';
+            returnCtx.strokeStyle = '#0f172a';
+
+            returnCanvas.addEventListener('mousedown', startReturnDrawing);
+            returnCanvas.addEventListener('mousemove', drawReturn);
+            returnCanvas.addEventListener('mouseup', stopReturnDrawing);
+            returnCanvas.addEventListener('mouseout', stopReturnDrawing);
+
+            returnCanvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                returnCanvas.dispatchEvent(mouseEvent);
+            });
+
+            returnCanvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                returnCanvas.dispatchEvent(mouseEvent);
+            });
+
+            returnCanvas.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup', {});
+                returnCanvas.dispatchEvent(mouseEvent);
+            });
+        }
+
+        function startBorrowDrawing(e) {
+            borrowDrawing = true;
+            const rect = borrowCanvas.getBoundingClientRect();
+            borrowCtx.beginPath();
+            borrowCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function drawBorrow(e) {
+            if (!borrowDrawing) return;
+            const rect = borrowCanvas.getBoundingClientRect();
+            borrowCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            borrowCtx.stroke();
+        }
+
+        function stopBorrowDrawing() {
+            borrowDrawing = false;
+        }
+
+        function clearBorrowSignature() {
+            borrowCtx.clearRect(0, 0, borrowCanvas.width, borrowCanvas.height);
+        }
+
+        function startReturnDrawing(e) {
+            returnDrawing = true;
+            const rect = returnCanvas.getBoundingClientRect();
+            returnCtx.beginPath();
+            returnCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function drawReturn(e) {
+            if (!returnDrawing) return;
+            const rect = returnCanvas.getBoundingClientRect();
+            returnCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            returnCtx.stroke();
+        }
+
+        function stopReturnDrawing() {
+            returnDrawing = false;
+        }
+
+        function clearReturnSignature() {
+            returnCtx.clearRect(0, 0, returnCanvas.width, returnCanvas.height);
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+
+            if (sectionId === 'reservations') renderActiveReservations();
+            if (sectionId === 'history') renderHistory();
+        }
+
+        function saveMaterials() {
+            localStorage.setItem('materials', JSON.stringify(materials));
+            localStorage.setItem('nextMaterialId', nextMaterialId);
+        }
+
+        function saveReservations() {
+            localStorage.setItem('reservations', JSON.stringify(reservations));
+            localStorage.setItem('nextReservationId', nextReservationId);
+        }
+
+        function addMaterial(e) {
+            e.preventDefault();
+            const material = {
+                id: nextMaterialId++,
+                name: document.getElementById('materialName').value,
+                category: document.getElementById('materialCategory').value,
+                site: document.getElementById('materialSite').value,
+                status: 'disponible'
+            };
+            materials.push(material);
+            saveMaterials();
+            document.getElementById('materialForm').reset();
+            renderMaterials();
+            updateStats();
+        }
+
+        function renderMaterials(search = '') {
+            const container = document.getElementById('materialsList');
+            let filteredMaterials = materials;
+
+            if (search) {
+                filteredMaterials = materials.filter(m => 
+                    m.name.toLowerCase().includes(search.toLowerCase()) ||
+                    m.category.toLowerCase().includes(search.toLowerCase())
+                );
+            }
+
+            if (filteredMaterials.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>Aucun matériel trouvé</p></div>';
+                return;
+            }
+
+            container.innerHTML = filteredMaterials.map(material => `
+                <div class="material-card">
+                    <div class="material-name">${material.name}</div>
+                    <div class="material-category">${material.category} • ${material.site}</div>
+                    <span class="material-tag tag-${material.status}">${getStatusIcon(material.status)} ${getStatusLabel(material.status)}</span>
+                    <div class="material-actions">
+                        ${material.status === 'disponible' ? `<button class="btn btn-primary btn-small" onclick="openBorrowModal(${material.id})">📤 Emprunter</button>` : ''}
+                        <button class="btn btn-danger btn-small" onclick="deleteMaterial(${material.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusIcon(status) {
+            const icons = {
+                'disponible': '✅',
+                'emprunte': '📤',
+                'maintenance': '🔧'
+            };
+            return icons[status] || '❓';
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'disponible': 'Disponible',
+                'emprunte': 'Emprunté',
+                'maintenance': 'Maintenance'
+            };
+            return labels[status] || status;
+        }
+
+        function deleteMaterial(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce matériel ?')) {
+                materials = materials.filter(m => m.id !== id);
+                saveMaterials();
+                renderMaterials();
+                updateStats();
+            }
+        }
+
+        function openBorrowModal(materialId) {
+            const material = materials.find(m => m.id === materialId);
+            if (!material) return;
+
+            document.getElementById('borrowMaterialId').value = materialId;
+            document.getElementById('borrowModal').classList.add('show');
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('returnDate').value = tomorrow.toISOString().split('T')[0];
+            
+            setTimeout(() => initBorrowSignaturePad(), 100);
+        }
+
+        function closeBorrowModal() {
+            document.getElementById('borrowModal').classList.remove('show');
+            document.getElementById('borrowForm').reset();
+            if (borrowCanvas) clearBorrowSignature();
+        }
+
+        function saveBorrow(e) {
+            e.preventDefault();
+
+            const signatureData = borrowCanvas.toDataURL();
+            
+            if (!signatureData || signatureData.length < 1000) {
+                alert('Veuillez signer avant de valider l\'emprunt.');
+                return;
+            }
+
+            const materialId = parseInt(document.getElementById('borrowMaterialId').value);
+            const material = materials.find(m => m.id === materialId);
+
+            const reservation = {
+                id: nextReservationId++,
+                materialId: materialId,
+                materialName: material.name,
+                borrowerName: document.getElementById('borrowerName').value,
+                borrowerContact: document.getElementById('borrowerContact').value,
+                borrowDate: new Date().toISOString().split('T')[0],
+                returnDate: document.getElementById('returnDate').value,
+                site: material.site,
+                notes: document.getElementById('borrowNotes').value,
+                status: 'active',
+                borrowSignature: signatureData,
+                returnSignature: null,
+                returnCondition: null,
+                returnComments: null
+            };
+
+            material.status = 'emprunte';
+            reservations.push(reservation);
+            
+            saveMaterials();
+            saveReservations();
+            closeBorrowModal();
+            renderMaterials();
+            renderActiveReservations();
+            renderDashboard();
+            updateStats();
+            checkAlerts();
+        }
+
+        function renderActiveReservations() {
+            const container = document.getElementById('activeReservationsList');
+            const active = reservations.filter(r => r.status === 'active');
+
+            if (active.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><p>Aucun emprunt actif</p></div>';
+                return;
+            }
+
+            container.innerHTML = active.map(renderReservationCard).join('');
+        }
+
+        function renderReservationCard(reservation) {
+            const today = new Date().toISOString().split('T')[0];
+            const isLate = reservation.returnDate < today;
+            
+            return `
+                <div class="reservation-item ${isLate ? 'late' : ''}">
+                    <div class="reservation-header">
+                        <div>
+                            <div class="reservation-title">${reservation.materialName}</div>
+                            <div style="color: var(--text-secondary); margin-top: 4px;">
+                                Emprunté par <strong>${reservation.borrowerName}</strong>
+                                ${reservation.borrowerContact ? ` • ${reservation.borrowerContact}` : ''}
+                            </div>
+                        </div>
+                        <span class="material-tag ${isLate ? 'tag-retard' : 'tag-emprunte'}">
+                            ${isLate ? '⚠️ En retard' : '📤 En cours'}
+                        </span>
+                    </div>
+                    <div class="reservation-meta">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>Emprunté: ${formatDate(reservation.borrowDate)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🔙</span>
+                            <span>Retour: ${formatDate(reservation.returnDate)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📍</span>
+                            <span>Site: ${reservation.site}</span>
+                        </div>
+                    </div>
+                    ${reservation.notes ? `<div style="margin-top: 12px; padding: 12px; background: white; border-radius: 8px; font-size: 0.9em;">💬 ${reservation.notes}</div>` : ''}
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <button class="btn btn-success btn-small" onclick="openReturnModal(${reservation.id})">🔙 Retourner</button>
+                        <button class="btn btn-secondary btn-small" onclick="viewBorrowSignature(${reservation.id})">✍️ Signature emprunt</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteReservation(${reservation.id})">🗑️ Supprimer</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openReturnModal(id) {
+            const reservation = reservations.find(r => r.id === id);
+            if (!reservation) return;
+
+            document.getElementById('returnReservationId').value = id;
+            document.getElementById('returnMaterialName').textContent = reservation.materialName;
+            document.getElementById('returnBorrowerName').textContent = reservation.borrowerName;
+            document.getElementById('returnBorrowDate').textContent = formatDate(reservation.borrowDate);
+            
+            document.getElementById('returnModal').classList.add('show');
+            setTimeout(() => initReturnSignaturePad(), 100);
+        }
+
+        function closeReturnModal() {
+            document.getElementById('returnModal').classList.remove('show');
+            document.getElementById('returnForm').reset();
+            if (returnCanvas) clearReturnSignature();
+        }
+
+        function saveReturn(e) {
+            e.preventDefault();
+
+            const signatureData = returnCanvas.toDataURL();
+            
+            if (!signatureData || signatureData.length < 1000) {
+                alert('La signature de retour est obligatoire pour valider le retour du matériel.');
+                return;
+            }
+
+            const id = parseInt(document.getElementById('returnReservationId').value);
+            const reservation = reservations.find(r => r.id === id);
+            
+            if (reservation) {
+                reservation.status = 'returned';
+                reservation.actualReturnDate = new Date().toISOString().split('T')[0];
+                reservation.returnSignature = signatureData;
+                reservation.returnCondition = document.getElementById('returnCondition').value;
+                reservation.returnComments = document.getElementById('returnComments').value;
+                
+                const material = materials.find(m => m.id === reservation.materialId);
+                if (material) material.status = 'disponible';
+                
+                saveMaterials();
+                saveReservations();
+                closeReturnModal();
+                renderActiveReservations();
+                renderDashboard();
+                renderHistory();
+                updateStats();
+                checkAlerts();
+            }
+        }
+
+        function deleteReservation(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet emprunt ?')) {
+                const reservation = reservations.find(r => r.id === id);
+                if (reservation && reservation.status === 'active') {
+                    const material = materials.find(m => m.id === reservation.materialId);
+                    if (material) material.status = 'disponible';
+                }
+                
+                reservations = reservations.filter(r => r.id !== id);
+                saveMaterials();
+                saveReservations();
+                renderActiveReservations();
+                renderHistory();
+                updateStats();
+                checkAlerts();
+            }
+        }
+
+        function viewBorrowSignature(id) {
+            const reservation = reservations.find(r => r.id === id);
+            if (reservation && reservation.borrowSignature) {
+                document.getElementById('signatureModalContent').innerHTML = `
+                    <div class="signature-info">
+                        <p><strong>Emprunteur:</strong> ${reservation.borrowerName}</p>
+                        <p><strong>Matériel:</strong> ${reservation.materialName}</p>
+                        <p><strong>Date d'emprunt:</strong> ${formatDate(reservation.borrowDate)}</p>
+                    </div>
+                    <div class="signature-preview">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Signature d'emprunt:</p>
+                        <img src="${reservation.borrowSignature}">
+                    </div>
+                `;
+                document.getElementById('signatureModal').classList.add('show');
+            }
+        }
+
+        function viewAllSignatures(id) {
+            const reservation = reservations.find(r => r.id === id);
+            if (!reservation) return;
+
+            let content = `
+                <div class="signature-info">
+                    <p><strong>Emprunteur:</strong> ${reservation.borrowerName}</p>
+                    <p><strong>Matériel:</strong> ${reservation.materialName}</p>
+                    <p><strong>Date d'emprunt:</strong> ${formatDate(reservation.borrowDate)}</p>
+                    <p><strong>Date de retour:</strong> ${formatDate(reservation.actualReturnDate)}</p>
+                    ${reservation.returnCondition ? `<p><strong>État au retour:</strong> ${reservation.returnCondition}</p>` : ''}
+                    ${reservation.returnComments ? `<p><strong>Commentaires:</strong> ${reservation.returnComments}</p>` : ''}
+                </div>
+            `;
+
+            if (reservation.borrowSignature) {
+                content += `
+                    <div class="signature-preview">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Signature d'emprunt:</p>
+                        <img src="${reservation.borrowSignature}">
+                    </div>
+                `;
+            }
+
+            if (reservation.returnSignature) {
+                content += `
+                    <div class="signature-preview">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Signature de retour:</p>
+                        <img src="${reservation.returnSignature}">
+                    </div>
+                `;
+            }
+
+            document.getElementById('signatureModalContent').innerHTML = content;
+            document.getElementById('signatureModal').classList.add('show');
+        }
+
+        function closeSignatureModal() {
+            document.getElementById('signatureModal').classList.remove('show');
+        }
+
+        function renderHistory(search = '') {
+            const container = document.getElementById('historyList');
+            let history = reservations.filter(r => r.status === 'returned');
+
+            if (search) {
+                history = history.filter(r => 
+                    r.materialName.toLowerCase().includes(search.toLowerCase()) ||
+                    r.borrowerName.toLowerCase().includes(search.toLowerCase())
+                );
+            }
+
+            if (history.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🕐</div><p>Aucun historique</p></div>';
+                return;
+            }
+
+            container.innerHTML = history.reverse().map(reservation => `
+                <div class="reservation-item">
+                    <div class="reservation-header">
+                        <div>
+                            <div class="reservation-title">${reservation.materialName}</div>
+                            <div style="color: var(--text-secondary); margin-top: 4px;">
+                                Emprunté par <strong>${reservation.borrowerName}</strong>
+                            </div>
+                        </div>
+                        <span class="material-tag tag-disponible">✅ Retourné</span>
+                    </div>
+                    <div class="reservation-meta">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>Emprunté: ${formatDate(reservation.borrowDate)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🔙</span>
+                            <span>Retourné: ${formatDate(reservation.actualReturnDate)}</span>
+                        </div>
+                        ${reservation.returnCondition ? `
+                            <div class="meta-item">
+                                <span>📦</span>
+                                <span>État: ${reservation.returnCondition}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    ${reservation.returnComments ? `
+                        <div style="margin-top: 12px; padding: 12px; background: var(--bg-main); border-radius: 8px; font-size: 0.9em;">
+                            💬 ${reservation.returnComments}
+                        </div>
+                    ` : ''}
+                    <div style="display: flex; gap: 8px; margin-top: 16px;">
+                        <button class="btn btn-secondary btn-small" onclick="viewAllSignatures(${reservation.id})">✍️ Voir signatures</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            const container = document.getElementById('dashboardBorrowedList');
+            const active = reservations.filter(r => r.status === 'active');
+
+            if (active.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><p>Aucun emprunt en cours</p></div>';
+                return;
+            }
+
+            container.innerHTML = active.map(renderReservationCard).join('');
+        }
+
+        function updateStats() {
+            const available = materials.filter(m => m.status === 'disponible').length;
+            const borrowed = materials.filter(m => m.status === 'emprunte').length;
+            const today = new Date().toISOString().split('T')[0];
+            const late = reservations.filter(r => r.status === 'active' && r.returnDate < today).length;
+
+            document.getElementById('totalMaterials').textContent = materials.length;
+            document.getElementById('availableMaterials').textContent = available;
+            document.getElementById('borrowedMaterials').textContent = borrowed;
+            document.getElementById('lateMaterials').textContent = late;
+        }
+
+        function checkAlerts() {
+            const alertsDiv = document.getElementById('alerts');
+            const today = new Date().toISOString().split('T')[0];
+            const active = reservations.filter(r => r.status === 'active');
+            const late = active.filter(r => r.returnDate < today);
+            const dueToday = active.filter(r => r.returnDate === today);
+            
+            let alerts = '';
+            
+            if (late.length > 0) {
+                alerts += `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 1.5em;">⚠️</span>
+                        <span><strong>${late.length}</strong> emprunt${late.length > 1 ? 's' : ''} en retard</span>
+                    </div>
+                `;
+            }
+            
+            if (dueToday.length > 0) {
+                alerts += `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5em;">🔔</span>
+                        <span><strong>${dueToday.length}</strong> retour${dueToday.length > 1 ? 's' : ''} prévu${dueToday.length > 1 ? 's' : ''} aujourd'hui</span>
+                    </div>
+                `;
+            }
+            
+            alertsDiv.innerHTML = alerts;
+        }
+
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('fr-FR', options);
+        }
+
+        // Fermer les modals en cliquant à l'extérieur
+        document.getElementById('borrowModal').addEventListener('click', function(e) {
+            if (e.target === this) closeBorrowModal();
+        });
+
+        document.getElementById('returnModal').addEventListener('click', function(e) {
+            if (e.target === this) closeReturnModal();
+        });
+
+        document.getElementById('signatureModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSignatureModal();
+        });
+    </script>
+</body>
+</html>
